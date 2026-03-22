@@ -1,20 +1,22 @@
 # Engineering update
 
-Applied on the user-approved stabilized version.
+Applied on the current release baseline without changing the approved visual result.
 
-## Changes
-1. Reduced visual gap between the intro text and swans/date block by overriding only that local spacing.
-2. Added a wedding countdown after the calendar with days, hours and minutes to 11.09.2026.
-3. Added section reveal transitions with IntersectionObserver for smoother Apple-like transitions between sections.
-4. Increased dress-code reference boards by ~20% on desktop and proportionally on smaller widths.
-5. Cleaned coordinator phone spacing by removing the negative top-margin dependency.
-6. Kept `details` layout untouched because it is now approved.
+## What was stabilized
+1. Replaced timeline slot positioning based on `:nth-child()` with explicit modifier classes so the approved composition no longer depends on document order alone.
+2. Consolidated active CSS overrides for dress-code boards, footer contact spacing and the `48rem` responsive layer to reduce cascade fragility.
+3. Kept the existing section reveal effect, but aligned the codebase around the current scroll + `requestAnimationFrame` model and removed stale reduced-motion tail selectors from unused reveal variants.
+4. Reduced event-date drift risk by making the hero date the canonical machine-readable source for countdown logic.
 
 ## Files changed
-- `wedding-site/index.html`
-- `wedding-site/css/styles.css`
-- `wedding-site/js/main.js`
+- `index.html`
+- `css/styles.css`
+- `js/main.js`
+- `ENGINEERING_UPDATE.md`
+- `TECH_REPORT.md`
 
-## Files intentionally unchanged
-- image assets
-- font files
+## Intentionally not changed
+- section composition
+- typography and decorative styling
+- RSVP transport/backend behavior
+- secondary production enhancements outside the stabilization scope

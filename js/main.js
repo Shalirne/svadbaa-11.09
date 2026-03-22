@@ -1,5 +1,13 @@
 (function () {
   const root = document.documentElement;
+  const sectionReveal = {
+    enterRatio: 0.82,
+    exitRatio: 0.12,
+  };
+
+  function getWeddingDateSource() {
+    return document.querySelector(".type-hero-date[datetime]");
+  }
 
   function reportOverflow() {
     const overflow = root.scrollWidth - root.clientWidth;
@@ -27,7 +35,8 @@
     const countdown = document.querySelector(".countdown");
     if (!countdown) return;
 
-    const targetString = countdown.dataset.weddingDate;
+    const dateSource = getWeddingDateSource();
+    const targetString = dateSource ? dateSource.getAttribute("datetime") : "";
     const targetDate = new Date(targetString);
     if (Number.isNaN(targetDate.getTime())) return;
 
@@ -75,8 +84,8 @@
 
     function updateVisibility() {
       const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-      const enterLine = viewportHeight * 0.82;
-      const exitLine = viewportHeight * 0.12;
+      const enterLine = viewportHeight * sectionReveal.enterRatio;
+      const exitLine = viewportHeight * sectionReveal.exitRatio;
 
       sections.forEach((section, index) => {
         if (index === 0) {
